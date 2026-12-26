@@ -2,13 +2,22 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// Cada publicação no GitHub Actions tem um número próprio, então a versão sobe sozinha a cada push.
+const build = process.env.GITHUB_RUN_NUMBER
+const date = new Date().toLocaleString('pt-BR', {
+  timeZone: 'America/Sao_Paulo',
+  dateStyle: 'short',
+  timeStyle: 'short',
+})
+
 export default defineConfig({
+  define: { __APP_VERSION__: JSON.stringify(build ? `1.${build} (${date})` : 'de desenvolvimento') },
   // Endereço do GitHub Pages: https://felipewind.github.io/kanban/
   base: '/kanban/',
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
       manifest: {

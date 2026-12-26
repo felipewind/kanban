@@ -19,7 +19,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body, #root { height: 100%; }
+#root { height: 100dvh; display: flex; flex-direction: column; }
 body { margin: 0; }
 h1, h2, p { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -34,7 +34,7 @@ button:disabled { opacity: .5; cursor: default; }
 .danger { color: var(--danger); border: 1px solid currentColor; }
 .error { color: var(--danger); }
 
-.app { height: 100dvh; display: flex; flex-direction: column; }
+.app { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 
 .topbar {
   display: flex; align-items: center; gap: 12px;
@@ -61,7 +61,7 @@ button:disabled { opacity: .5; cursor: default; }
 .columns {
   flex: 1; min-height: 0; display: flex; align-items: flex-start; gap: 12px;
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 16px;
-  padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+  padding: 0 16px 8px;
 }
 /* O encaixe da rolagem atrapalha a rolagem automática durante o arraste. */
 .columns.dragging { scroll-snap-type: none; }
@@ -106,7 +106,7 @@ dialog textarea { resize: vertical; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .spacer { flex: 1; }
 
-.login { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--bar); }
+.login { flex: 1; overflow-y: auto; display: grid; place-items: center; padding: 24px; background: var(--bar); }
 .login-box { width: min(360px, 100%); display: flex; flex-direction: column; gap: 14px; padding: 32px 28px; border-radius: 16px; background: var(--surface); }
 .login-box h1 { font-size: 34px; letter-spacing: -.02em; }
 .login-box button { min-height: 48px; }
@@ -116,6 +116,12 @@ dialog textarea { resize: vertical; }
 .mark i { width: 14px; border-radius: 4px; background: var(--todo); height: 44px; }
 .mark i:nth-child(2) { background: var(--doing); height: 28px; }
 .mark i:nth-child(3) { background: var(--done); height: 36px; }
+
+.version {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px;
+  padding: 4px 16px calc(4px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 13px;
+}
+.version button { background: var(--accent); color: var(--on-accent); }
 
 @media (max-width: 640px) {
   .account span { max-width: 84px; }
